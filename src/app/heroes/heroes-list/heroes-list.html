@@ -1,0 +1,101 @@
+<div class="container-fluid px-2 px-md-4 my-3">
+  <div class="card shadow-sm">
+    <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <h1 class="h4 mb-0">HEROES DRAGON BALL</h1>
+      <button (click)="showImage()" class="btn btn-primary btn-sm">
+        {{ muestraImage ? 'Ocultar' : 'Mostrar' }} Imagen
+      </button>
+    </div>
+
+    <div class="card-body">
+      <!-- Buscador responsivo -->
+      <div class="row g-2 align-items-center mb-3">
+        <div class="col-12 col-md-auto">
+          <label for="filtroHeroe" class="fw-semibold mb-0">Filtrar por:</label>
+        </div>
+        <div class="col-12 col-md-5">
+          <input
+            id="filtroHeroe"
+            [(ngModel)]="listFilter"
+            type="text"
+            class="form-control"
+            placeholder="Ingrese nombre o raza del héroe"
+          />
+        </div>
+      </div>
+
+      <div *ngIf="listFilter" class="mb-3">
+        <span class="text-muted">Filtro activo: <strong>{{ listFilter }}</strong></span>
+      </div>
+
+      <div *ngIf="cargando" class="alert alert-info">
+        Cargando personajes desde la API...
+      </div>
+
+      <div *ngIf="errorMensaje" class="alert alert-danger">
+        {{ errorMensaje }}
+      </div>
+
+      <!-- VISTA ESCRITORIO: Tabla completa (pantallas medianas y grandes) -->
+      <div class="table-responsive d-none d-md-block" *ngIf="heroes.length > 0">
+        <table class="table table-striped align-middle">
+          <thead>
+            <tr>
+              <th *ngIf="muestraImage">Imagen</th>
+              <th>Nombre</th>
+              <th>Descripción</th>
+              <th>Raza</th>
+              <th>KI</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let heroe of heroes | heroesFilter : listFilter">
+              <td *ngIf="muestraImage">
+                <img
+                  [src]="heroe.image"
+                  [alt]="heroe.name"
+                  [style.width.px]="imageWidth"
+                  [style.margin.px]="imageMargin"
+                  class="hero-img-desktop"
+                />
+              </td>
+              <td class="fw-semibold">{{ heroe.name }}</td>
+              <td>{{ heroe.description }}</td>
+              <td>{{ heroe.race }}</td>
+              <td>{{ heroe.ki }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- VISTA CELULAR: Tarjetas compactas con descripción corta -->
+      <div class="d-block d-md-none" *ngIf="heroes.length > 0">
+        <div
+          class="card mb-2 border"
+          *ngFor="let heroe of heroes | heroesFilter : listFilter"
+        >
+          <div class="card-body p-2 d-flex align-items-center gap-3">
+            <img
+              *ngIf="muestraImage"
+              [src]="heroe.image"
+              [alt]="heroe.name"
+              class="hero-img-mobile flex-shrink-0"
+            />
+            <div class="flex-grow-1 min-w-0">
+              <div class="d-flex justify-content-between align-items-baseline gap-1">
+                <h2 class="h6 mb-1 fw-bold text-truncate">{{ heroe.name }}</h2>
+                <span class="badge bg-secondary">{{ heroe.race }}</span>
+              </div>
+              <p class="mb-1 text-muted small">
+                <strong>KI:</strong> {{ heroe.ki }}
+              </p>
+              <p class="mb-0 small descripcion-corta">
+                {{ heroe.description }}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
